@@ -414,6 +414,8 @@ public static partial class Instances
     private static MonitorViewModel _monitorViewModel;
     private static ScreenshotView _screenshotView;
     private static ScreenshotViewModel _screenshotViewModel;
+    private static WjdrToolsView _wjdrToolsView;
+    private static WjdrToolsViewModel _wjdrToolsViewModel;
     
     private static ConnectSettingsUserControl _connectSettingsUserControl;
     private static ConnectSettingsUserControlModel _connectSettingsUserControlModel;

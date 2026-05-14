@@ -1,0 +1,60 @@
+<UserControl
+    x:Class="MFAAvalonia.Views.Pages.WjdrToolsView"
+    x:DataType="pages:WjdrToolsViewModel"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:pages="clr-namespace:MFAAvalonia.ViewModels.Pages"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    d:DesignHeight="600"
+    d:DesignWidth="900"
+    mc:Ignorable="d">
+    <ScrollViewer>
+        <StackPanel Margin="18" Spacing="14">
+            <TextBlock FontSize="22" FontWeight="SemiBold" Text="无尽冬日工具" />
+            <TextBlock Opacity="0.72" Text="把 MaaWJDR 调试、任务制作和日志分析入口集中在 MFAAvalonia 内。" />
+
+            <Border Padding="14" CornerRadius="8" Background="{DynamicResource SukiCardBackground}">
+                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="8">
+                    <TextBlock Grid.Row="0" Grid.Column="0" FontWeight="SemiBold" Text="程序目录" />
+                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding AppRoot}" TextWrapping="Wrap" />
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" FontWeight="SemiBold" Text="interface" />
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding InterfacePath}" TextWrapping="Wrap" />
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" FontWeight="SemiBold" Text="pipeline" />
+                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding PipelinePath}" TextWrapping="Wrap" />
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" FontWeight="SemiBold" Text="MaaFramework" />
+                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding MaaFrameworkPath}" TextWrapping="Wrap" />
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" FontWeight="SemiBold" Text="日志目录" />
+                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding LogPaths}" TextWrapping="Wrap" />
+                </Grid>
+            </Border>
+
+            <UniformGrid Columns="3">
+                <Button Margin="0,0,8,8" Command="{Binding StartMaaDebuggerCommand}" Content="启动 MaaDebugger" />
+                <Button Margin="0,0,8,8" Command="{Binding OpenMaaDebuggerCommand}" Content="打开 MaaDebugger" />
+                <Button Margin="0,0,8,8" Command="{Binding OpenPipelineEditorCommand}" Content="打开 Pipeline Editor" />
+                <Button Margin="0,0,8,8" Command="{Binding OpenMaaLogAnalyzerCommand}" Content="打开 LogAnalyzer" />
+                <Button Margin="0,0,8,8" Command="{Binding OpenMaaLogsCommand}" Content="打开 MaaLogs" />
+                <Button Margin="0,0,8,8" Command="{Binding OpenMfaToolsPlusCommand}" Content="打开 MFAToolsPlus" />
+                <Button Margin="0,0,8,8" Command="{Binding OpenPipelineDirectoryCommand}" Content="打开 pipeline 目录" />
+                <Button Margin="0,0,8,8" Command="{Binding OpenFirstLogDirectoryCommand}" Content="打开日志目录" />
+                <Button Margin="0,0,8,8" Command="{Binding ResizeWeChatWindowCommand}" Content="调整小程序窗口" />
+            </UniformGrid>
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Command="{Binding RefreshCommand}" Content="刷新路径" />
+                <Button Command="{Binding OpenAppRootCommand}" Content="打开程序目录" />
+                <Button Command="{Binding OpenInterfaceCommand}" Content="打开 interface.json" />
+                <Button Command="{Binding OpenMaaFrameworkDirectoryCommand}" Content="打开运行库目录" />
+            </StackPanel>
+
+            <Border Padding="10" CornerRadius="6" Background="{DynamicResource SukiLowBackground}">
+                <TextBlock Text="{Binding Status}" TextWrapping="Wrap" />
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

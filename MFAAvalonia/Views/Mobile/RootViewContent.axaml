@@ -63,6 +63,11 @@
                                                                IconVariant=Regular}"
                                                PageContent="{extensions:ServiceProvider ServiceType={x:Type pages:ScreenshotView}}" />
                         <suki:SukiSideMenuItem IsContentMovable="False"
+                                               Header="无尽冬日工具"
+                                               Icon="{fluent:FluentIcon Icon=Toolbox,
+                                                               IconVariant=Regular}"
+                                               PageContent="{extensions:ServiceProvider ServiceType={x:Type pages:WjdrToolsView}}" />
+                        <suki:SukiSideMenuItem IsContentMovable="False"
                                                Header="{markup:I18n {x:Static helper:LangKeys.ResourceOption}}"
                                                Icon="{fluent:FluentIcon Icon=Apps,
                                                                IconVariant=Regular}"
